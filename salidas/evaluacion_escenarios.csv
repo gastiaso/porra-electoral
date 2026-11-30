@@ -1,0 +1,9 @@
+escenario,PP,PSOE,VOX,FA,p_mayoria,p05,p95,nombre,en_portada,desvio,mas_cercano,p_resultado,dentro_pp_vox
+A_media_privadas,128,114,63,10,0.9525,176,205,Si las encuestas aciertan de media,TRUE,22,TRUE,0.9525,TRUE
+C_ancla_CIS_M3,119,122,61,12,0.62425,162,195,"Si acierta el CIS, recalculado con sus microdatos",FALSE,31,FALSE,0.62425,TRUE
+B_correccion_23J,122,129,58,8,0.6965,165,195,Si fallan como en 2023,TRUE,36,FALSE,0.6965,TRUE
+F_ancla_microdatos,115,118,68,13,0.75325,165,199,"Si aciertan el CIS y More in Common, recalculados con sus microdatos",TRUE,37,FALSE,0.75325,TRUE
+D_ancla_MiC,114,118,71,13,0.7935,166,201,Si acierta More in Common (estimación publicada),FALSE,41,FALSE,0.7935,TRUE
+E_ancla_SW,121,139,48,9,0.2975,148,188,Si acierta SW Demoscopia,TRUE,44,FALSE,0.2975,TRUE
+D2_ancla_MiC_M3,112,114,75,12,0.8395,168,204,"Si acierta More in Common, recalculada con sus microdatos",FALSE,48,FALSE,0.8395,TRUE
+C0_ancla_CIS,98,150,53,14,0.00875,134,168,Si acierta el CIS (estimación publicada),FALSE,72,FALSE,0.00875,FALSE

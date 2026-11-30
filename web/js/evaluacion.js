@@ -109,7 +109,8 @@ function seccionVoto(V, M) {
     <p class="nota">No entran en la media de encuestas: el modelo les asignaba un voto fijo, tomado de las encuestas que los publican, con un margen del 20${NBSP}% hacia arriba o hacia abajo (30${NBSP}% en Adelante Andalucía).</p>
     <div class="desliza"><table class="tabla-eval"><thead><tr><th class="izq">Partido</th><th>Resultado</th><th>Supuesto</th><th>Diferencia</th><th>9 de cada 10</th></tr></thead><tbody>
     ${V.otros.map(x => `<tr><td class="izq">${partido(x.partido)}</td><td><b>${dec(x.resultado, 2)}</b></td>
-      <td>${dec(x.supuesto, 2)}</td><td><b>${signo(x.error, 2)}</b></td><td>${intervalo(x.p05, x.p95, 2)} ${marcaDentro(x.dentro)}</td></tr>`).join('')}</tbody></table></div>` : '';
+      <td>${dec(x.supuesto, 2)}</td><td><b>${signo(x.error, 2)}</b></td><td>${intervalo(x.p05, x.p95, 2)} ${marcaDentro(x.dentro)}</td></tr>`).join('')}</tbody></table></div>
+    ${V.otros.some(x => x.partido === 'UPN' && x.resultado === 0) ? `<p class="nota">UPN se presentó en Navarra en coalición con el PP (UPN-PP): sus votos y sus escaños cuentan como del PP, en la evaluación y en la porra. Su 0 no mide si acertó el supuesto, que la daba por separado.</p>` : ''}` : '';
   return `<h2>El voto</h2>
     <p class="nota">Diferencia entre el resultado y la media de encuestas proyectada al 29 de noviembre, en puntos sobre el voto válido. La barra oscura es el intervalo del 90${NBSP}% de la media;
     la clara, el mismo intervalo al sumar un error común de todas las encuestas (desviación típica de ${textoErrorComun(M.error_comun)}), que es el que usaba la simulación de escaños.
