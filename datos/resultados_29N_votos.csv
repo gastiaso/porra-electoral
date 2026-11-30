@@ -1,21 +1,21 @@
 ambito,partido,pct
 Estado,PP,32.95
-Estado,PSOE,28.87
+Estado,PSOE,28.88
 Estado,VOX,16.10
 Estado,FA,6.74
 Estado,POD,0.32
-Estado,SALF,1.63
+Estado,SALF,1.64
 Estado,ERC,3.00
 Estado,JUNTS,1.52
 Estado,BILDU,1.82
 Estado,PNV,0.91
-Estado,BNG,1.02
-Estado,CC,0.45
+Estado,BNG,1.01
+Estado,CC,0.46
 Estado,UPN,0.00
 Estado,AA,1.91
 Estado,OTROS,1.47
 Estado,BLANCO,1.27
-Estado,_ESCRUTADO,99.91
+Estado,_ESCRUTADO,99.99
 Albacete,PP,40.70
 Albacete,PSOE,31.92
 Albacete,VOX,20.84
@@ -31,10 +31,10 @@ Alicante/Alacant,FA,9.91
 Alicante/Alacant,SALF,2.28
 Alicante/Alacant,OTROS,1.58
 Alicante/Alacant,BLANCO,1.22
-Almería,PP,39.00
+Almería,PP,38.99
 Almería,PSOE,27.54
 Almería,VOX,26.08
-Almería,AA,2.13
+Almería,AA,2.12
 Almería,SALF,2.10
 Almería,FA,1.36
 Almería,POD,0.20
@@ -50,8 +50,8 @@ Araba/Álava,SALF,0.73
 Araba/Álava,POD,0.33
 Araba/Álava,OTROS,1.28
 Araba/Álava,BLANCO,0.87
-Asturias,PP,33.88
-Asturias,PSOE,32.93
+Asturias,PP,33.87
+Asturias,PSOE,32.94
 Asturias,VOX,17.76
 Asturias,FA,10.96
 Asturias,SALF,0.95
@@ -77,7 +77,7 @@ Badajoz,BLANCO,1.40
 Balears (Illes),PP,34.55
 Balears (Illes),PSOE,27.44
 Balears (Illes),VOX,20.26
-Balears (Illes),FA,12.78
+Balears (Illes),FA,12.79
 Balears (Illes),SALF,2.70
 Balears (Illes),OTROS,0.73
 Balears (Illes),BLANCO,1.54
@@ -86,8 +86,8 @@ Barcelona,ERC,19.36
 Barcelona,PP,17.18
 Barcelona,VOX,10.23
 Barcelona,FA,9.75
-Barcelona,JUNTS,8.81
-Barcelona,SALF,1.66
+Barcelona,JUNTS,8.80
+Barcelona,SALF,1.67
 Barcelona,OTROS,2.12
 Barcelona,BLANCO,1.22
 Bizkaia,PSOE,28.50
@@ -115,10 +115,10 @@ Cáceres,SALF,1.26
 Cáceres,POD,0.47
 Cáceres,OTROS,1.14
 Cáceres,BLANCO,1.32
-Cádiz,PP,31.96
+Cádiz,PP,31.97
 Cádiz,PSOE,25.80
-Cádiz,VOX,19.79
-Cádiz,AA,15.51
+Cádiz,VOX,19.80
+Cádiz,AA,15.50
 Cádiz,SALF,2.81
 Cádiz,FA,1.95
 Cádiz,POD,0.21
@@ -155,17 +155,17 @@ Córdoba,POD,0.24
 Córdoba,OTROS,0.89
 Córdoba,BLANCO,1.15
 Coruña (A),PP,41.59
-Coruña (A),PSOE,27.49
-Coruña (A),BNG,18.46
+Coruña (A),PSOE,27.48
+Coruña (A),BNG,18.47
 Coruña (A),VOX,8.15
 Coruña (A),FA,1.71
 Coruña (A),SALF,0.78
 Coruña (A),POD,0.23
 Coruña (A),OTROS,0.27
 Coruña (A),BLANCO,1.33
-Cuenca,PP,39.47
-Cuenca,PSOE,35.00
-Cuenca,VOX,19.97
+Cuenca,PP,39.42
+Cuenca,PSOE,35.04
+Cuenca,VOX,19.98
 Cuenca,FA,1.83
 Cuenca,SALF,1.11
 Cuenca,POD,0.34
@@ -180,7 +180,7 @@ Gipuzkoa,FA,2.15
 Gipuzkoa,POD,0.38
 Gipuzkoa,OTROS,1.03
 Gipuzkoa,BLANCO,0.78
-Girona,PSOE,28.42
+Girona,PSOE,28.40
 Girona,ERC,20.42
 Girona,JUNTS,17.80
 Girona,PP,12.52
@@ -188,22 +188,22 @@ Girona,VOX,12.33
 Girona,FA,4.21
 Girona,OTROS,3.07
 Girona,BLANCO,1.23
-Granada,PP,34.89
-Granada,PSOE,29.86
+Granada,PP,34.88
+Granada,PSOE,29.88
 Granada,VOX,20.97
-Granada,AA,7.97
+Granada,AA,7.96
 Granada,FA,2.31
 Granada,SALF,1.99
 Granada,POD,0.29
 Granada,OTROS,0.70
-Granada,BLANCO,1.04
-Guadalajara,PP,36.06
+Granada,BLANCO,1.03
+Guadalajara,PP,36.07
 Guadalajara,PSOE,32.12
-Guadalajara,VOX,22.75
-Guadalajara,FA,3.67
+Guadalajara,VOX,22.76
+Guadalajara,FA,3.66
 Guadalajara,SALF,2.26
-Guadalajara,POD,0.52
-Guadalajara,OTROS,1.02
+Guadalajara,POD,0.51
+Guadalajara,OTROS,1.01
 Guadalajara,BLANCO,1.60
 Huelva,PP,33.99
 Huelva,PSOE,32.09
@@ -232,7 +232,7 @@ Jaén,POD,0.29
 Jaén,OTROS,0.69
 Jaén,BLANCO,1.06
 León,PP,39.65
-León,PSOE,36.54
+León,PSOE,36.53
 León,VOX,16.95
 León,FA,2.08
 León,SALF,1.05
@@ -273,9 +273,9 @@ Málaga,SALF,2.74
 Málaga,POD,0.24
 Málaga,OTROS,0.93
 Málaga,BLANCO,1.11
-Murcia,PP,40.38
+Murcia,PP,40.39
 Murcia,PSOE,26.31
-Murcia,VOX,24.93
+Murcia,VOX,24.92
 Murcia,FA,3.70
 Murcia,SALF,2.16
 Murcia,POD,0.37
@@ -307,16 +307,16 @@ Palencia,SALF,1.12
 Palencia,POD,0.33
 Palencia,OTROS,1.07
 Palencia,BLANCO,1.71
-Palmas (Las),PSOE,28.87
-Palmas (Las),PP,28.12
-Palmas (Las),VOX,19.08
-Palmas (Las),CC,10.99
-Palmas (Las),FA,7.47
+Palmas (Las),PSOE,28.89
+Palmas (Las),PP,28.09
+Palmas (Las),VOX,19.09
+Palmas (Las),CC,10.98
+Palmas (Las),FA,7.46
 Palmas (Las),SALF,2.85
 Palmas (Las),OTROS,1.85
 Palmas (Las),BLANCO,0.79
-Pontevedra,PP,39.08
-Pontevedra,PSOE,31.83
+Pontevedra,PP,39.09
+Pontevedra,PSOE,31.82
 Pontevedra,BNG,17.09
 Pontevedra,VOX,6.93
 Pontevedra,FA,2.14
@@ -332,35 +332,35 @@ Rioja (La),SALF,0.98
 Rioja (La),POD,0.31
 Rioja (La),OTROS,1.24
 Rioja (La),BLANCO,1.52
-Salamanca,PP,47.24
-Salamanca,PSOE,29.95
+Salamanca,PP,47.21
+Salamanca,PSOE,29.97
 Salamanca,VOX,17.45
 Salamanca,FA,1.79
 Salamanca,SALF,0.98
-Salamanca,POD,0.32
-Salamanca,OTROS,0.69
-Salamanca,BLANCO,1.59
-Santa Cruz de Tenerife,PSOE,30.02
+Salamanca,POD,0.33
+Salamanca,OTROS,0.70
+Salamanca,BLANCO,1.58
+Santa Cruz de Tenerife,PSOE,30.04
 Santa Cruz de Tenerife,PP,29.75
-Santa Cruz de Tenerife,VOX,19.50
+Santa Cruz de Tenerife,VOX,19.49
 Santa Cruz de Tenerife,CC,10.10
-Santa Cruz de Tenerife,FA,5.12
-Santa Cruz de Tenerife,SALF,2.75
+Santa Cruz de Tenerife,FA,5.11
+Santa Cruz de Tenerife,SALF,2.74
 Santa Cruz de Tenerife,OTROS,1.93
 Santa Cruz de Tenerife,BLANCO,0.84
-Segovia,PP,43.64
-Segovia,PSOE,31.75
-Segovia,VOX,17.69
-Segovia,FA,2.75
+Segovia,PP,43.59
+Segovia,PSOE,31.76
+Segovia,VOX,17.70
+Segovia,FA,2.77
 Segovia,SALF,1.16
-Segovia,POD,0.44
-Segovia,OTROS,0.96
+Segovia,POD,0.45
+Segovia,OTROS,0.97
 Segovia,BLANCO,1.60
-Sevilla,PP,31.93
+Sevilla,PP,31.92
 Sevilla,PSOE,28.80
-Sevilla,VOX,16.83
+Sevilla,VOX,16.82
 Sevilla,AA,14.50
-Sevilla,FA,3.04
+Sevilla,FA,3.05
 Sevilla,SALF,2.60
 Sevilla,POD,0.36
 Sevilla,OTROS,0.76
@@ -372,7 +372,7 @@ Soria,FA,1.41
 Soria,SALF,0.67
 Soria,POD,0.33
 Soria,OTROS,8.40
-Soria,BLANCO,1.30
+Soria,BLANCO,1.29
 Tarragona,PSOE,29.47
 Tarragona,ERC,21.43
 Tarragona,PP,15.66
