@@ -119,6 +119,30 @@ td.esc { font-family: var(--titular); font-size: 18px; }
 .volver[hidden] { display: none; }
 .rodando td.esc { color: var(--boleto-texto); }
 
+/* resultados frente a la media y distancia de cada encuesta (portada, cuando hay resultados) */
+.resultados-tabla td { vertical-align: baseline; }
+.resultados-tabla .media-fila { font-family: var(--texto); font-size: 12.5px; font-weight: 400; white-space: nowrap; }
+.resultados-tabla td.izq .media-fila { white-space: normal; }
+.resultados-tabla td.dif { font-weight: 700; }
+.resultados-tabla .pleno .sello { font-size: 22px; }
+.nota-resultados { margin-top: 10px; }
+.frase { max-width: 66ch; margin: 0 0 10px; }
+.distancias .barra { fill: var(--tinta); fill-opacity: .5; }
+.distancias .ref .barra { fill: var(--boleto); fill-opacity: 1; }
+.distancias .val { fill: var(--tinta); }
+.distancias .ref .etq, .distancias .ref .val { fill: var(--boleto-texto); font-weight: 700; }
+.distancias .fecha { fill: var(--tinta-2); }
+.distancias .linea-media { stroke: var(--boleto); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.resultados-tabla .n-corto { display: none; }
+@media (max-width: 640px) {
+  .resultados-tabla { font-size: 14px; }
+  .resultados-tabla td.esc { font-size: 16px; }
+  .resultados-tabla .int, .resultados-tabla .n-largo { display: none; }
+  .resultados-tabla .n-corto { display: inline; }
+  .resultados-tabla .media-fila { font-size: 11px; }
+  .resultados-tabla .pleno .sello { font-size: 18px; padding: 1px 6px; }
+}
+
 /* gráfico (los colores de partido van en línea con var(); el resto, aquí) */
 .grafico { position: relative; margin-top: 8px; }
 .grafico svg { width: 100%; height: auto; display: block; font-family: var(--texto); }

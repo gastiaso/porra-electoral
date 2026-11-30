@@ -1,8 +1,16 @@
-import { cargar, avisoVeda, colorCss, ORDEN, ESCENARIOS, f1, r0, cada100, fecha, sinMovimiento } from './comun.js';
+import { cargar, avisoVeda, colorCss, ORDEN, ESCENARIOS, NOMBRES, f1, r0, cada100, fecha, sinMovimiento } from './comun.js';
 
 const cont = document.getElementById('contenido');
 const miles = n => (+n).toLocaleString('es-ES');
 const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const NBSP = ' ';
+const dec = (x, d = 1) => (+x).toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+const signo = (x, d = 1) => { const r = +(+x).toFixed(d); return (r > 0 ? '+' : r < 0 ? '−' : '') + dec(Math.abs(r), d); };
+const enLista = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}`;
+const json = url => fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const QUIEN = { PP: 'el PP', PSOE: 'el PSOE', FA: 'el Frente Amplio' };
+const quien = k => QUIEN[k] || NOMBRES[k];
+const CUATRO = ['PP', 'PSOE', 'VOX', 'FA'];
 const DEMOCRATA = 'https://www.democrata.es/elecciones-generales-espana/herramientas/encuestas';
 const CIERRE = '2026-11-23';
 // fechas de campo cortas, como en «Las encuestadoras»: «2–4 nov», «26 oct–8 nov»
@@ -12,46 +20,43 @@ const campo = (a, b) => { if (a === b) return dia(a); const [, ma, da] = a.split
   return ma === mb ? `${+da}–${+db} ${MES[+mb - 1]}` : `${dia(a)}–${dia(b)}`; };   // última actualización antes de la veda (LOREG, art. 69.7)
 
 try {
-  const D = await cargar();
+  // Con los resultados (datos/evaluacion.json, de R/10_evaluacion.R), la portada abre con el resultado frente a la media;
+  // sin ese fichero, con la media y la palanca, como antes de las elecciones.
+  const [D, E, casas] = await Promise.all([cargar(), json('datos/evaluacion.json'), json('datos/casas.json')]);
   if (D.meta.veda) {
     avisoVeda(cont);
     document.getElementById('enlace-csv').hidden = true;
   } else {
-    pintar(D);
+    pintar(D, E?.meta && E.voto && E.escanos ? E : null, casas);
   }
 } catch (err) {
   cont.innerHTML = `<p class="error" role="alert">${err.message} Recarga la página. Si el problema sigue, los datos están en <a href="datos/modelo.json">datos/modelo.json</a>.</p>`;
 }
 
-function pintar(D) {
-  const B = D.bloque_pp_vox, N = D.nombres, S = D.meta.simulaciones;
-  document.getElementById('corte').textContent = `Media de encuestas a ${fecha(D.meta.corte)}`;
-  // Desde la última actualización, un sello deja claro que las cifras ya no cambian hasta que cierren los colegios
-  if (D.meta.corte >= CIERRE) {
-    const c = document.getElementById('corte');
-    c.insertAdjacentHTML('afterend', '<span class="sello-cierre">Datos cerrados el 23 de noviembre a las 23:59. No se actualizan hasta el cierre de los colegios.</span>');
+function pintar(D, E, casas) {
+  const S = D.meta.simulaciones, c = document.getElementById('corte');
+  let lejos = null;
+  if (E) {
+    // Con resultados: el sello del escrutinio sustituye al de «datos cerrados»; la fecha de la cabecera queda como está
+    const prov = E.meta.estado !== 'definitivo', esc2 = E.meta.escrutado != null ? `, con el ${dec(E.meta.escrutado, 2)}${NBSP}% escrutado` : '';
+    c.insertAdjacentHTML('afterend', `<span class="sello-cierre">${prov ? `Resultados provisionales${esc2}. Pueden cambiar hasta el escrutinio general.` : 'Resultados del escrutinio general.'}</span>`);
     c.parentElement.classList.add('con-sello');
+    document.getElementById('pie-texto').textContent = `Resultados: Ministerio del Interior, escrutinio ${prov ? 'provisional' : 'general'}. ` + D.pie;
+    lejos = prepararLejos(E, casas);
+  } else {
+    document.querySelector('.titulo-media').textContent = 'La media de encuestas';
+    c.textContent = `Media de encuestas a ${fecha(D.meta.corte)}`;
+    // Desde la última actualización, un sello deja claro que las cifras ya no cambian hasta que cierren los colegios
+    if (D.meta.corte >= CIERRE) {
+      c.insertAdjacentHTML('afterend', '<span class="sello-cierre">Datos cerrados el 23 de noviembre a las 23:59. No se actualizan hasta el cierre de los colegios.</span>');
+      c.parentElement.classList.add('con-sello');
+    }
+    document.getElementById('pie-texto').textContent = D.pie;
   }
-  document.getElementById('pie-texto').textContent = D.pie;
 
-  cont.innerHTML = `
-    <p class="entradilla">Si las encuestas aciertan de media, <strong>PP y Vox suman ${B.mediana} escaños</strong>: entre ${B.p05} y ${B.p95} en 9 de cada 10 simulaciones. La mayoría absoluta está en 176 y la superan en ${cada100(B.p_mayoria)}. Si fallan como en 2023, el margen se estrecha: está más abajo.</p>
-
-    <div class="maquina">
-      <p class="modo" id="modo"><b>La media.</b> Lo que sale más a menudo en las ${miles(S)} elecciones simuladas.</p>
-      <div class="botones">
-        <button class="palanca" id="palanca" type="button"><svg viewBox="0 0 22 30" aria-hidden="true"><rect x="3" y="24" width="16" height="5" fill="currentColor"/><g class="brazo"><rect x="9.5" y="5" width="3" height="21" fill="currentColor"/><circle cx="11" cy="5" r="4.5" fill="#d9480f"/></g></svg>Tirar de la palanca</button>
-        <button class="volver" id="volver" type="button" hidden>Volver a la media</button>
-      </div>
-      <p class="mudo" id="anuncio" role="status"></p>
-    </div>
-    <table class="boleto-tabla">
-      <caption class="mudo">Voto y escaños por candidatura</caption>
-      <thead><tr><th scope="col"><span class="mudo">Fila</span></th><th scope="col" class="izq">Candidatura</th><th scope="col">% voto</th><th scope="col">Escaños</th><th scope="col">9 de cada 10</th></tr></thead>
-      <tbody id="filas"></tbody>
-    </table>
-
-    <div class="llamada"><p><b>¿Tú qué crees?</b>Rellena tu porra del 29N, compártela con tus amigos y compárala con los resultados la noche electoral. Sin dinero.</p><a class="palanca" href="porra.html">Rellenar mi porra</a></div>
+  cont.innerHTML = (E ? resultados(E) + (lejos?.html || '') : media(D)) + `
+    ${E ? '<div class="llamada"><p><b>¿Cómo te ha ido?</b>La porra ya se corrige con los resultados. Ábrela con tu enlace, o en este navegador si la sellaste aquí, y mira la clasificación de tu peña.</p><a class="palanca" href="porra.html">Ver mi porra</a></div>'
+      : '<div class="llamada"><p><b>¿Tú qué crees?</b>Rellena tu porra del 29N, compártela con tus amigos y compárala con los resultados la noche electoral. Sin dinero.</p><a class="palanca" href="porra.html">Rellenar mi porra</a></div>'}
 
     <h2>Cómo se ha movido la media</h2>
     <p class="nota">Línea: media corregida por el sesgo de cada empresa. Banda: donde cae en 9 de cada 10 casos. Puntos: cada encuesta. El tramo final, sin encuestas, es la proyección al 29 de noviembre.</p>
@@ -75,7 +80,38 @@ function pintar(D) {
       <div class="desliza" tabindex="0" role="region" aria-label="Encuestas de la media"><table class="encuestas"><caption class="mudo">Encuestas de la media, de la más reciente a la más antigua: empresa, medio, fechas de campo, muestra, % de voto y fuente</caption><thead><tr><th scope="col" class="izq">Empresa</th><th scope="col" class="izq">Medio</th><th scope="col" class="izq">Campo</th><th scope="col">Muestra</th><th scope="col">PP</th><th scope="col">PSOE</th><th scope="col">Vox</th><th scope="col">FA</th><th scope="col">Podemos</th><th scope="col">SALF</th><th scope="col" class="izq">Fuente</th></tr></thead><tbody id="encuestas"></tbody></table></div>
     </details>`;
 
-  // ---------------------------------------------------------------- boleto y palanca
+  if (E) {
+    const nodo = document.getElementById('distancias');
+    if (lejos) distancias(nodo, lejos.filas);
+    let anchoD = nodo?.clientWidth, esperaD;
+    addEventListener('resize', () => { clearTimeout(esperaD); esperaD = setTimeout(() => { if (nodo && Math.abs(nodo.clientWidth - anchoD) > 20) { anchoD = nodo.clientWidth; distancias(nodo, lejos.filas); } }, 200); });
+  } else palanca(D);
+  resto(D);
+}
+
+// ---------------------------------------------------------------- antes de los resultados: la media y la palanca
+function media(D) {
+  const B = D.bloque_pp_vox, S = D.meta.simulaciones;
+  return `
+    <p class="entradilla">Si las encuestas aciertan de media, <strong>PP y Vox suman ${B.mediana} escaños</strong>: entre ${B.p05} y ${B.p95} en 9 de cada 10 simulaciones. La mayoría absoluta está en 176 y la superan en ${cada100(B.p_mayoria)}. Si fallan como en 2023, el margen se estrecha: está más abajo.</p>
+
+    <div class="maquina">
+      <p class="modo" id="modo"><b>La media.</b> Lo que sale más a menudo en las ${miles(S)} elecciones simuladas.</p>
+      <div class="botones">
+        <button class="palanca" id="palanca" type="button"><svg viewBox="0 0 22 30" aria-hidden="true"><rect x="3" y="24" width="16" height="5" fill="currentColor"/><g class="brazo"><rect x="9.5" y="5" width="3" height="21" fill="currentColor"/><circle cx="11" cy="5" r="4.5" fill="#d9480f"/></g></svg>Tirar de la palanca</button>
+        <button class="volver" id="volver" type="button" hidden>Volver a la media</button>
+      </div>
+      <p class="mudo" id="anuncio" role="status"></p>
+    </div>
+    <table class="boleto-tabla">
+      <caption class="mudo">Voto y escaños por candidatura</caption>
+      <thead><tr><th scope="col"><span class="mudo">Fila</span></th><th scope="col" class="izq">Candidatura</th><th scope="col">% voto</th><th scope="col">Escaños</th><th scope="col">9 de cada 10</th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>`;
+}
+
+function palanca(D) {
+  const B = D.bloque_pp_vox, N = D.nombres, S = D.meta.simulaciones;
   const filas = document.getElementById('filas');
   const celdas = {};
   ORDEN.forEach((k, j) => {
@@ -126,7 +162,135 @@ function pintar(D) {
     requestAnimationFrame(paso);
   });
   volver.addEventListener('click', () => { ponerMedia(); palanca.focus(); });   // el botón se oculta: el foco vuelve a la palanca
+}
 
+// ---------------------------------------------------------------- con los resultados: resultado frente a la media
+function resultados(E) {
+  const M = E.meta, V = E.voto, S = E.escanos, b = S.pp_vox, prov = M.estado !== 'definitivo';
+  const vp = k => V.partidos.find(x => x.partido === k), vo = k => V.otros?.find(x => x.partido === k), sp = k => S.partidos.find(x => x.partido === k);
+  const fr = [];
+  if (!M.completo) fr.push(`Con los escaños asignados hasta ahora, PP y Vox suman <strong>${b.resultado}</strong>; faltan circunscripciones por completar.`);
+  else fr.push(`PP y Vox suman <strong>${b.resultado} escaños</strong>, ${b.mayoria ? 'mayoría absoluta' : 'sin mayoría absoluta'}. La media de encuestas les daba ${b.mediana}, entre ${b.p05} y ${b.p95} en 9 de cada 10 simulaciones, y la mayoría en ${cada100(b.p_mayoria)}.`);
+  const des = V.partidos.filter(x => Math.abs(x.error) >= 0.5).sort((x, y) => Math.abs(y.error) - Math.abs(x.error)).slice(0, 2);
+  if (des.length) fr.push(`En voto, quien más se separó de la media fue ${des.map(x => `${quien(x.partido)} (${dec(Math.abs(x.error))} puntos ${x.error > 0 ? 'más' : 'menos'})`).join(' y, después, ')}.`);
+
+  const subfila = t => `<span class="media-fila">${t}</span>`, int = s => `<span class="int"> (${s.p05}–${s.p95})</span>`;
+  const filas = ORDEN.map((k, j) => {
+    const corto = { FA: 'FA', BILDU: 'Bildu', AA: 'Adelante' }[k];   // en el móvil, para que el nombre quepa en una línea
+    const v = vp(k) || vo(k), s = sp(k), nom = `<span class="cuadro" style="background:${colorCss(k)}"></span>` +
+      (corto ? `<span class="n-largo">${NOMBRES[k]}</span><span class="n-corto">${corto}</span>` : NOMBRES[k]);
+    if (k === 'UPN' && v && v.resultado === 0)   // UPN fue en coalición con el PP (UPN-PP): sus votos y escaños cuentan como del PP
+      return `<tr><td class="n">${j + 1}</td><td class="izq">${nom}${subfila('con el PP: cuenta como PP')}</td><td>–</td><td></td><td class="esc">–</td><td></td></tr>`;
+    return `<tr><td class="n">${j + 1}</td><td class="izq">${nom}</td>
+      <td>${v ? `<b>${f1(v.resultado)}</b>${subfila(`${vp(k) ? 'media' : 'modelo'} ${f1(v.media ?? v.supuesto)}`)}` : '–'}</td><td class="dif">${v ? signo(v.error) : ''}</td>
+      <td class="esc">${s ? `${s.resultado}${subfila(`media ${s.mediana}${int(s)}`)}` : '–'}</td><td class="dif">${s ? signo(s.error, 0) : ''}</td></tr>`;
+  }).join('');
+  const ppv = ['PP', 'VOX'].map(vp), suma = c => ppv.reduce((a, x) => a + x[c], 0);
+  const pleno = `<tr class="pleno"><td class="n">15</td><td class="izq">PP + Vox</td>
+    <td>${f1(suma('resultado'))}${subfila(`media ${f1(suma('media'))}`)}</td><td class="dif">${signo(suma('resultado') - suma('media'))}</td>
+    <td class="esc"><span class="sello${b.mayoria ? '' : ' no'}">${b.resultado}</span>${subfila(`media ${b.mediana}${int(b)}`)}</td><td class="dif">${signo(b.resultado - b.mediana, 0)}</td></tr>`;
+
+  return `
+    <p class="entradilla">${fr.join(' ')}</p>
+    <div class="desliza"><table class="boleto-tabla resultados-tabla">
+      <caption class="mudo">Resultado y media de encuestas de cada candidatura, en voto y en escaños</caption>
+      <thead><tr><th scope="col"><span class="mudo">Fila</span></th><th scope="col" class="izq">Candidatura</th><th scope="col">% voto</th><th scope="col">Dif.<span class="mudo"> en voto</span></th><th scope="col">Escaños</th><th scope="col">Dif.<span class="mudo"> en escaños</span></th></tr></thead>
+      <tbody>${filas}${pleno}</tbody>
+    </table></div>
+    <p class="nota nota-resultados">Resultado: escrutinio ${prov ? 'provisional' : 'general'} del Ministerio del Interior${M.escrutado != null ? `, con el ${dec(M.escrutado, 2)}${NBSP}% escrutado` : ''}.
+    Media: la última antes de la veda, con encuestas hasta el ${fecha(M.corte)}, proyectada al 29 de noviembre; en escaños, la mediana de ${miles(M.simulaciones)} simulaciones y, entre paréntesis, dónde cayeron 9 de cada 10.
+    Los partidos que no entran en la media llevaban en el modelo un voto fijo («modelo»). Dif.: el resultado menos la media.
+    ${(M.avisos || []).map(esc).join(' ')} <a href="evaluacion.html">Todo el detalle, en «¿En qué acertamos?»</a>.</p>`;
+}
+
+// ---------------------------------------------------------------- con los resultados: cuánto se alejó cada encuesta
+function prepararLejos(E, casas) {
+  const V = E.voto, vp = k => V.partidos.find(x => x.partido === k);
+  const pub = {};
+  (casas?.casas || []).forEach(c => pub[c.id] = { nombre: c.nombre, clientes: c.clientes || [] });
+  // medio: el de la ficha de la empresa, con tildes; si tiene varios (el CIS), el de la encuesta evaluada
+  const medio = x => pub[x.casa]?.clientes.length === 1 ? pub[x.casa].clientes[0] : x.medio;
+  // solo las encuestas publicadas; las reestimaciones propias con microdatos están en «¿En qué acertamos?»
+  const enc = (E.casas || []).filter(x => x.tipo === 'encuesta' && x.error_medio != null)
+    .map(x => ({ ...x, nombre: pub[x.casa]?.nombre || x.casa, medio: medio(x), e: x.error_medio }));
+  if (!enc.length || !CUATRO.every(vp)) return null;
+  const ref = (nombre, corto, largo, campo) => {
+    const r = { nombre, corto, largo, ref: true };
+    CUATRO.forEach(k => r['error_' + k] = vp(k)[campo]);
+    r.e = CUATRO.reduce((a, k) => a + Math.abs(r['error_' + k]), 0) / CUATRO.length;
+    return r;
+  };
+  const media = ref('Media de encuestas', 'Media encuestas', 'Media de encuestas (este modelo)', 'error');
+  const filas = [...enc, media, ref('Promedio simple', 'Promedio simple', 'Promedio simple de las últimas encuestas', 'error_simple')].sort((a, b) => a.e - b.e);
+
+  const n = enc.length, mejor = enc.filter(x => x.e < media.e).sort((a, b) => a.e - b.e), m = mejor.length;
+  const cifra = x => ['una', 'dos', 'tres'][x - 1] || x;
+  const fr = [m === 0 ? `Ninguna de las ${n} encuestas se acercó al resultado tanto como la media de encuestas.`
+    : m <= 3 ? `Solo ${cifra(m)} de las ${n} encuestas se ${m === 1 ? 'acercó' : 'acercaron'} al resultado más que la media de encuestas: ${enLista(mejor.map(x => esc(x.nombre)))}.`
+    : `${m} de las ${n} encuestas se acercaron al resultado más que la media de encuestas.`];
+  // si casi todas fallaron hacia el mismo lado en un partido, se dice: es el error que una media no corrige
+  const comunes = CUATRO.map(k => {
+    const xs = enc.filter(x => x['error_' + k] != null), mas = xs.filter(x => x['error_' + k] > 0).length, menos = xs.filter(x => x['error_' + k] < 0).length;
+    return { k, n: xs.length, c: Math.max(mas, menos), mas: mas >= menos };
+  }).filter(x => x.n && x.c / x.n >= 0.8);
+  if (comunes.length) fr.push(`Casi todas fallaron hacia el mismo lado: ${enLista(comunes.map(x => `${quien(x.k)} sacó ${x.mas ? 'más' : 'menos'} de lo que le daban ${x.c} de ${x.n}`))}. Ese error, común a casi todas, es el que una media no puede corregir.`);
+
+  const tabla = `<table><caption class="mudo">Distancia de la última encuesta de cada empresa al resultado, de menor a mayor</caption>
+    <thead><tr><th scope="col" class="izq">Empresa</th><th scope="col" class="izq">Medio</th><th scope="col" class="izq">Campo hasta</th>${CUATRO.map(k => `<th scope="col">${k === 'FA' ? 'FA' : NOMBRES[k]}</th>`).join('')}<th scope="col">Distancia</th></tr></thead><tbody>` +
+    filas.map(x => `<tr${x.ref ? ' class="proyeccion"' : ''}><th scope="row" class="izq">${esc(x.largo || x.nombre)}</th><td class="izq">${esc(x.medio || '')}</td><td class="izq">${x.fin ? dia(x.fin) : ''}</td>` +
+      CUATRO.map(k => `<td>${x['error_' + k] == null ? '–' : signo(x['error_' + k])}</td>`).join('') + `<td><b>${dec(x.e, 2)}</b></td></tr>`).join('') + '</tbody></table>';
+
+  return { filas, html: `
+    <h2>Cuánto se alejó cada encuesta</h2>
+    <p class="frase">${fr.join(' ')}</p>
+    <p class="nota">La última encuesta de cada empresa antes de la veda: cuántos puntos se separó del resultado, de media y sin signo, en PP, PSOE, Vox y Frente Amplio. En naranja, la media de encuestas de este modelo y el promedio simple de esas mismas encuestas. Una encuesta con el campo lejos del 29 de noviembre no medía lo mismo que una de la última semana.</p>
+    <div class="grafico distancias" id="distancias"></div>
+    <details class="datos-grafico"><summary>Ver los datos del gráfico</summary>
+      <p class="nota">En puntos. Por partido, el resultado menos la encuesta: positivo si el partido sacó más de lo que le daba. Distancia: la media de las cuatro diferencias, sin signo.</p>
+      <div class="desliza" tabindex="0" role="region" aria-label="Distancia de cada encuesta al resultado">${tabla}</div>
+    </details>` };
+}
+
+function distancias(nodo, filas) {
+  if (!nodo) return;
+  const W = Math.max(300, nodo.clientWidth || 800), estrecho = W < 560;
+  const iz = estrecho ? 126 : 166, de = estrecho ? 52 : 120, alto = 24, arr = 26, aba = 4, H = arr + filas.length * alto + aba;
+  const tope = Math.max(1, Math.ceil(Math.max(...filas.map(f => f.e)))), X = v => iz + v / tope * (W - iz - de);
+  const media = filas.find(f => f.ref && f.nombre === 'Media de encuestas');
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distancia de la última encuesta de cada empresa al resultado, en puntos, de menor a mayor, con la media de encuestas y el promedio simple. Los datos están en la tabla que sigue al gráfico.">`;
+  for (let v = 0; v <= tope; v++) s += `<line class="rej" x1="${X(v)}" x2="${X(v)}" y1="${arr - 6}" y2="${H - aba}" stroke-opacity="${v ? .12 : .6}"/>` +
+    `<text class="eje" x="${X(v)}" y="${arr - 11}" text-anchor="middle" font-size="12">${v}</text>`;
+  s += `<text class="eje" x="${W - de + 8}" y="${arr - 11}" font-size="12">puntos</text>`;
+  if (!estrecho) s += `<text class="eje" x="${W - de + 64}" y="${arr - 11}" font-size="12">campo</text>`;
+  if (media) s += `<line class="linea-media" x1="${X(media.e)}" x2="${X(media.e)}" y1="${arr - 6}" y2="${H - aba}"/>`;
+  filas.forEach((f, i) => {
+    const y = arr + i * alto + alto / 2;
+    s += `<g${f.ref ? ' class="ref"' : ''}><text class="etq" x="${iz - 8}" y="${y + 4}" text-anchor="end" font-size="${estrecho ? 11.5 : 13}">${esc(estrecho && f.corto ? f.corto : f.nombre)}</text>` +
+      `<rect class="barra" x="${X(0)}" y="${y - 6}" width="${Math.max(1, X(f.e) - X(0)).toFixed(1)}" height="12"/>` +
+      `<text class="val" x="${W - de + 8}" y="${y + 4}" font-size="${estrecho ? 12 : 13}">${dec(f.e, 2)}</text>` +
+      (!estrecho && f.fin ? `<text class="fecha" x="${W - de + 64}" y="${y + 4}" font-size="12">${dia(f.fin)}</text>` : '') + '</g>';
+  });
+  nodo.innerHTML = s + '</svg><div class="lectura" hidden></div>';
+  const svg = nodo.querySelector('svg'), lec = nodo.querySelector('.lectura');
+  const dif = (f, k) => `${k === 'FA' ? 'FA' : NOMBRES[k]} ${f['error_' + k] == null ? '–' : signo(f['error_' + k])}`;
+  const leer = ev => {
+    const r = svg.getBoundingClientRect(), k = r.width / W, i = Math.floor(((ev.clientY - r.top) / k - arr) / alto);
+    if (i < 0 || i >= filas.length) { lec.hidden = true; return; }
+    const f = filas[i];
+    lec.innerHTML = `<b>${esc(f.largo || f.nombre)}</b>${f.medio ? `<br>${esc(f.medio)}` : ''}${f.fin ? `<br>Campo hasta el ${fecha(f.fin)}` : ''}` +
+      `<br>${dif(f, 'PP')} · ${dif(f, 'PSOE')}<br>${dif(f, 'VOX')} · ${dif(f, 'FA')}<br>Distancia: ${dec(f.e, 2)} puntos`;
+    lec.hidden = false;
+    const px = ev.clientX - r.left, izq = px > r.width / 2 ? px - lec.offsetWidth - 14 : px + 14;
+    lec.style.left = `${Math.max(0, Math.min(r.width - lec.offsetWidth, izq))}px`;
+    lec.style.top = `${(arr + (i + 1) * alto) * k + 2}px`;
+  };
+  svg.addEventListener('pointermove', leer); svg.addEventListener('pointerdown', leer);
+  svg.addEventListener('pointerleave', () => { lec.hidden = true; });
+}
+
+// ---------------------------------------------------------------- lo que no cambia con los resultados
+function resto(D) {
+  const N = D.nombres;
   // ---------------------------------------------------------------- gráfico
   const g = document.getElementById('grafico'); grafico(D, g);
   let ancho = g.clientWidth, espera;
