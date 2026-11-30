@@ -1,0 +1,443 @@
+ambito,partido,pct
+Estado,PP,32.95
+Estado,PSOE,28.88
+Estado,VOX,16.10
+Estado,FA,6.74
+Estado,POD,0.32
+Estado,SALF,1.64
+Estado,ERC,3.00
+Estado,JUNTS,1.52
+Estado,BILDU,1.82
+Estado,PNV,0.91
+Estado,BNG,1.01
+Estado,CC,0.46
+Estado,UPN,0.00
+Estado,AA,1.91
+Estado,OTROS,1.47
+Estado,BLANCO,1.27
+Estado,_ESCRUTADO,99.99
+Albacete,PP,40.70
+Albacete,PSOE,31.92
+Albacete,VOX,20.84
+Albacete,FA,2.39
+Albacete,SALF,1.37
+Albacete,POD,0.29
+Albacete,OTROS,0.87
+Albacete,BLANCO,1.62
+Alicante/Alacant,PP,36.34
+Alicante/Alacant,PSOE,27.66
+Alicante/Alacant,VOX,21.02
+Alicante/Alacant,FA,9.91
+Alicante/Alacant,SALF,2.28
+Alicante/Alacant,OTROS,1.58
+Alicante/Alacant,BLANCO,1.22
+Almería,PP,38.99
+Almería,PSOE,27.54
+Almería,VOX,26.08
+Almería,AA,2.12
+Almería,SALF,2.10
+Almería,FA,1.36
+Almería,POD,0.20
+Almería,OTROS,0.76
+Almería,BLANCO,0.84
+Araba/Álava,PSOE,29.42
+Araba/Álava,BILDU,26.58
+Araba/Álava,PP,19.98
+Araba/Álava,PNV,13.11
+Araba/Álava,VOX,5.22
+Araba/Álava,FA,2.48
+Araba/Álava,SALF,0.73
+Araba/Álava,POD,0.33
+Araba/Álava,OTROS,1.28
+Araba/Álava,BLANCO,0.87
+Asturias,PP,33.87
+Asturias,PSOE,32.94
+Asturias,VOX,17.76
+Asturias,FA,10.96
+Asturias,SALF,0.95
+Asturias,POD,0.60
+Asturias,OTROS,1.25
+Asturias,BLANCO,1.66
+Ávila,PP,45.01
+Ávila,PSOE,29.29
+Ávila,VOX,20.08
+Ávila,FA,1.85
+Ávila,SALF,1.18
+Ávila,POD,0.40
+Ávila,OTROS,0.69
+Ávila,BLANCO,1.50
+Badajoz,PP,39.04
+Badajoz,PSOE,37.66
+Badajoz,VOX,16.79
+Badajoz,FA,2.25
+Badajoz,SALF,1.46
+Badajoz,POD,0.40
+Badajoz,OTROS,1.01
+Badajoz,BLANCO,1.40
+Balears (Illes),PP,34.55
+Balears (Illes),PSOE,27.44
+Balears (Illes),VOX,20.26
+Balears (Illes),FA,12.79
+Balears (Illes),SALF,2.70
+Balears (Illes),OTROS,0.73
+Balears (Illes),BLANCO,1.54
+Barcelona,PSOE,29.68
+Barcelona,ERC,19.36
+Barcelona,PP,17.18
+Barcelona,VOX,10.23
+Barcelona,FA,9.75
+Barcelona,JUNTS,8.80
+Barcelona,SALF,1.67
+Barcelona,OTROS,2.12
+Barcelona,BLANCO,1.22
+Bizkaia,PSOE,28.50
+Bizkaia,BILDU,28.23
+Bizkaia,PNV,20.74
+Bizkaia,PP,14.29
+Bizkaia,VOX,3.49
+Bizkaia,FA,2.67
+Bizkaia,POD,0.38
+Bizkaia,OTROS,0.84
+Bizkaia,BLANCO,0.88
+Burgos,PP,40.20
+Burgos,PSOE,35.02
+Burgos,VOX,17.12
+Burgos,FA,2.98
+Burgos,SALF,1.26
+Burgos,POD,0.43
+Burgos,OTROS,1.11
+Burgos,BLANCO,1.88
+Cáceres,PSOE,38.23
+Cáceres,PP,38.09
+Cáceres,VOX,17.40
+Cáceres,FA,2.10
+Cáceres,SALF,1.26
+Cáceres,POD,0.47
+Cáceres,OTROS,1.14
+Cáceres,BLANCO,1.32
+Cádiz,PP,31.97
+Cádiz,PSOE,25.80
+Cádiz,VOX,19.80
+Cádiz,AA,15.50
+Cádiz,SALF,2.81
+Cádiz,FA,1.95
+Cádiz,POD,0.21
+Cádiz,OTROS,0.78
+Cádiz,BLANCO,1.18
+Cantabria,PP,43.37
+Cantabria,PSOE,34.68
+Cantabria,VOX,16.59
+Cantabria,FA,2.54
+Cantabria,POD,0.46
+Cantabria,OTROS,0.69
+Cantabria,BLANCO,1.66
+Castellón/Castelló,PP,33.75
+Castellón/Castelló,PSOE,29.59
+Castellón/Castelló,VOX,20.37
+Castellón/Castelló,FA,11.56
+Castellón/Castelló,SALF,2.09
+Castellón/Castelló,OTROS,1.32
+Castellón/Castelló,BLANCO,1.32
+Ciudad Real,PP,42.62
+Ciudad Real,PSOE,32.86
+Ciudad Real,VOX,19.67
+Ciudad Real,FA,2.36
+Ciudad Real,POD,0.32
+Ciudad Real,OTROS,0.44
+Ciudad Real,BLANCO,1.73
+Córdoba,PP,36.79
+Córdoba,PSOE,27.81
+Córdoba,VOX,17.86
+Córdoba,AA,9.75
+Córdoba,FA,3.44
+Córdoba,SALF,2.07
+Córdoba,POD,0.24
+Córdoba,OTROS,0.89
+Córdoba,BLANCO,1.15
+Coruña (A),PP,41.59
+Coruña (A),PSOE,27.48
+Coruña (A),BNG,18.47
+Coruña (A),VOX,8.15
+Coruña (A),FA,1.71
+Coruña (A),SALF,0.78
+Coruña (A),POD,0.23
+Coruña (A),OTROS,0.27
+Coruña (A),BLANCO,1.33
+Cuenca,PP,39.42
+Cuenca,PSOE,35.04
+Cuenca,VOX,19.98
+Cuenca,FA,1.83
+Cuenca,SALF,1.11
+Cuenca,POD,0.34
+Cuenca,OTROS,0.72
+Cuenca,BLANCO,1.56
+Gipuzkoa,BILDU,38.58
+Gipuzkoa,PSOE,25.26
+Gipuzkoa,PNV,18.19
+Gipuzkoa,PP,11.01
+Gipuzkoa,VOX,2.62
+Gipuzkoa,FA,2.15
+Gipuzkoa,POD,0.38
+Gipuzkoa,OTROS,1.03
+Gipuzkoa,BLANCO,0.78
+Girona,PSOE,28.40
+Girona,ERC,20.42
+Girona,JUNTS,17.80
+Girona,PP,12.52
+Girona,VOX,12.33
+Girona,FA,4.21
+Girona,OTROS,3.07
+Girona,BLANCO,1.23
+Granada,PP,34.88
+Granada,PSOE,29.88
+Granada,VOX,20.97
+Granada,AA,7.96
+Granada,FA,2.31
+Granada,SALF,1.99
+Granada,POD,0.29
+Granada,OTROS,0.70
+Granada,BLANCO,1.03
+Guadalajara,PP,36.07
+Guadalajara,PSOE,32.12
+Guadalajara,VOX,22.76
+Guadalajara,FA,3.66
+Guadalajara,SALF,2.26
+Guadalajara,POD,0.51
+Guadalajara,OTROS,1.01
+Guadalajara,BLANCO,1.60
+Huelva,PP,33.99
+Huelva,PSOE,32.09
+Huelva,VOX,20.40
+Huelva,AA,7.23
+Huelva,SALF,2.51
+Huelva,FA,1.71
+Huelva,POD,0.25
+Huelva,OTROS,0.60
+Huelva,BLANCO,1.22
+Huesca,PP,37.95
+Huesca,PSOE,34.31
+Huesca,VOX,16.96
+Huesca,FA,6.07
+Huesca,SALF,1.30
+Huesca,POD,0.40
+Huesca,OTROS,1.21
+Huesca,BLANCO,1.79
+Jaén,PP,36.38
+Jaén,PSOE,34.20
+Jaén,VOX,20.06
+Jaén,AA,3.70
+Jaén,FA,2.00
+Jaén,SALF,1.61
+Jaén,POD,0.29
+Jaén,OTROS,0.69
+Jaén,BLANCO,1.06
+León,PP,39.65
+León,PSOE,36.53
+León,VOX,16.95
+León,FA,2.08
+León,SALF,1.05
+León,POD,0.34
+León,OTROS,1.83
+León,BLANCO,1.56
+Lleida,PSOE,27.39
+Lleida,ERC,23.40
+Lleida,PP,17.05
+Lleida,JUNTS,15.83
+Lleida,VOX,10.23
+Lleida,FA,2.51
+Lleida,OTROS,2.25
+Lleida,BLANCO,1.34
+Lugo,PP,49.94
+Lugo,PSOE,29.76
+Lugo,BNG,11.80
+Lugo,VOX,5.56
+Lugo,FA,0.75
+Lugo,SALF,0.64
+Lugo,POD,0.15
+Lugo,OTROS,0.19
+Lugo,BLANCO,1.22
+Madrid,PP,40.05
+Madrid,PSOE,25.19
+Madrid,VOX,16.15
+Madrid,FA,12.39
+Madrid,SALF,1.50
+Madrid,POD,1.00
+Madrid,OTROS,2.37
+Madrid,BLANCO,1.35
+Málaga,PP,35.61
+Málaga,PSOE,23.52
+Málaga,VOX,21.92
+Málaga,AA,11.08
+Málaga,FA,2.85
+Málaga,SALF,2.74
+Málaga,POD,0.24
+Málaga,OTROS,0.93
+Málaga,BLANCO,1.11
+Murcia,PP,40.39
+Murcia,PSOE,26.31
+Murcia,VOX,24.92
+Murcia,FA,3.70
+Murcia,SALF,2.16
+Murcia,POD,0.37
+Murcia,OTROS,1.04
+Murcia,BLANCO,1.11
+Navarra,PSOE,31.69
+Navarra,PP,29.93
+Navarra,BILDU,21.60
+Navarra,VOX,8.09
+Navarra,FA,3.48
+Navarra,SALF,0.76
+Navarra,POD,0.37
+Navarra,OTROS,2.60
+Navarra,BLANCO,1.47
+Ourense,PP,50.30
+Ourense,PSOE,29.37
+Ourense,BNG,11.58
+Ourense,VOX,5.75
+Ourense,FA,0.68
+Ourense,SALF,0.65
+Ourense,POD,0.13
+Ourense,OTROS,0.31
+Ourense,BLANCO,1.22
+Palencia,PP,42.45
+Palencia,PSOE,34.36
+Palencia,VOX,16.91
+Palencia,FA,2.04
+Palencia,SALF,1.12
+Palencia,POD,0.33
+Palencia,OTROS,1.07
+Palencia,BLANCO,1.71
+Palmas (Las),PSOE,28.89
+Palmas (Las),PP,28.09
+Palmas (Las),VOX,19.09
+Palmas (Las),CC,10.98
+Palmas (Las),FA,7.46
+Palmas (Las),SALF,2.85
+Palmas (Las),OTROS,1.85
+Palmas (Las),BLANCO,0.79
+Pontevedra,PP,39.09
+Pontevedra,PSOE,31.82
+Pontevedra,BNG,17.09
+Pontevedra,VOX,6.93
+Pontevedra,FA,2.14
+Pontevedra,SALF,0.99
+Pontevedra,POD,0.27
+Pontevedra,OTROS,0.53
+Pontevedra,BLANCO,1.15
+Rioja (La),PP,39.20
+Rioja (La),PSOE,36.82
+Rioja (La),VOX,17.65
+Rioja (La),FA,2.27
+Rioja (La),SALF,0.98
+Rioja (La),POD,0.31
+Rioja (La),OTROS,1.24
+Rioja (La),BLANCO,1.52
+Salamanca,PP,47.21
+Salamanca,PSOE,29.97
+Salamanca,VOX,17.45
+Salamanca,FA,1.79
+Salamanca,SALF,0.98
+Salamanca,POD,0.33
+Salamanca,OTROS,0.70
+Salamanca,BLANCO,1.58
+Santa Cruz de Tenerife,PSOE,30.04
+Santa Cruz de Tenerife,PP,29.75
+Santa Cruz de Tenerife,VOX,19.49
+Santa Cruz de Tenerife,CC,10.10
+Santa Cruz de Tenerife,FA,5.11
+Santa Cruz de Tenerife,SALF,2.74
+Santa Cruz de Tenerife,OTROS,1.93
+Santa Cruz de Tenerife,BLANCO,0.84
+Segovia,PP,43.59
+Segovia,PSOE,31.76
+Segovia,VOX,17.70
+Segovia,FA,2.77
+Segovia,SALF,1.16
+Segovia,POD,0.45
+Segovia,OTROS,0.97
+Segovia,BLANCO,1.60
+Sevilla,PP,31.92
+Sevilla,PSOE,28.80
+Sevilla,VOX,16.82
+Sevilla,AA,14.50
+Sevilla,FA,3.05
+Sevilla,SALF,2.60
+Sevilla,POD,0.36
+Sevilla,OTROS,0.76
+Sevilla,BLANCO,1.18
+Soria,PP,44.42
+Soria,PSOE,32.09
+Soria,VOX,11.40
+Soria,FA,1.41
+Soria,SALF,0.67
+Soria,POD,0.33
+Soria,OTROS,8.40
+Soria,BLANCO,1.29
+Tarragona,PSOE,29.47
+Tarragona,ERC,21.43
+Tarragona,PP,15.66
+Tarragona,VOX,14.74
+Tarragona,JUNTS,9.15
+Tarragona,FA,4.29
+Tarragona,SALF,2.09
+Tarragona,OTROS,2.02
+Tarragona,BLANCO,1.15
+Teruel,PP,36.14
+Teruel,PSOE,32.60
+Teruel,VOX,18.95
+Teruel,SALF,1.18
+Teruel,POD,0.50
+Teruel,OTROS,9.44
+Teruel,BLANCO,1.19
+Toledo,PP,37.63
+Toledo,PSOE,31.76
+Toledo,VOX,23.66
+Toledo,FA,2.73
+Toledo,SALF,1.83
+Toledo,POD,0.39
+Toledo,OTROS,0.64
+Toledo,BLANCO,1.36
+Valencia/València,PP,32.99
+Valencia/València,PSOE,26.42
+Valencia/València,VOX,19.68
+Valencia/València,FA,15.76
+Valencia/València,SALF,2.07
+Valencia/València,OTROS,1.77
+Valencia/València,BLANCO,1.31
+Valladolid,PP,43.63
+Valladolid,PSOE,32.85
+Valladolid,VOX,16.10
+Valladolid,FA,2.78
+Valladolid,SALF,1.09
+Valladolid,POD,0.40
+Valladolid,OTROS,1.55
+Valladolid,BLANCO,1.59
+Zamora,PP,44.47
+Zamora,PSOE,32.63
+Zamora,VOX,17.33
+Zamora,FA,1.71
+Zamora,SALF,1.09
+Zamora,POD,0.31
+Zamora,OTROS,0.93
+Zamora,BLANCO,1.53
+Zaragoza,PP,36.38
+Zaragoza,PSOE,26.80
+Zaragoza,VOX,18.96
+Zaragoza,FA,13.20
+Zaragoza,SALF,1.47
+Zaragoza,POD,0.38
+Zaragoza,OTROS,1.02
+Zaragoza,BLANCO,1.79
+Ceuta,PP,44.65
+Ceuta,PSOE,37.68
+Ceuta,VOX,15.14
+Ceuta,SALF,0.66
+Ceuta,POD,0.48
+Ceuta,OTROS,0.36
+Ceuta,BLANCO,1.02
+Melilla,PSOE,50.01
+Melilla,PP,38.30
+Melilla,VOX,9.21
+Melilla,SALF,1.06
+Melilla,OTROS,0.33
+Melilla,BLANCO,1.10
