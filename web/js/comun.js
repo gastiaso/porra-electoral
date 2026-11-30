@@ -51,7 +51,7 @@ const esOscuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : sist
 // ---------------------------------------------------------------- menú superior
 // Las mismas secciones que el pie, arriba de cada página, con los enlaces de datos de la página. En el móvil es una
 // tira que se desplaza en horizontal. Incluye un enlace oculto «Saltar al contenido» para teclado y lectores de pantalla.
-export const SECCIONES = [['index.html', 'La media de encuestas'], ['porra.html', 'Rellena tu porra'], ['supuestos.html', 'Elige tus supuestos'],
+export const SECCIONES = [['index.html', 'Resultados frente a la media'], ['porra.html', 'Rellena tu porra'], ['supuestos.html', 'Elige tus supuestos'],
   ['encuestas.html', 'Las encuestas'], ['casas.html', 'Las encuestadoras'], ['metodologia.html', 'Cómo se calcula'], ['preguntas.html', 'Preguntas frecuentes']];
 (function menuArriba() {
   const main = document.querySelector('main.boleto');
